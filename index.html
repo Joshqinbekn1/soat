@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Time Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Yuqori panel: Jonli soat va Mavzu tugmasi -->
+        <header class="top-bar">
+            <div class="live-clock" id="liveClock">00:00:00</div>
+            <button class="theme-btn" id="themeBtn" title="Mavzuni o'zgartirish">☀️</button>
+        </header>
+
+        <!-- Rejim tanlash tablari -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="stopwatch">Sekundomer</button>
+            <button class="tab-btn" data-tab="timer">Taymer</button>
+            <button class="tab-btn" data-tab="pomodoro">Pomodoro</button>
+        </nav>
+
+        <!-- 1. SEKUNDOMER BO'LIMI -->
+        <section id="stopwatch" class="tab-content active">
+            <div class="display">
+                <span id="sw-main">00:00:00</span><span id="sw-ms">.00</span>
+            </div>
+            <div class="buttons">
+                <button class="btn st" id="swStart">Start</button>
+                <button class="btn lap" id="swLap" disabled>Lap</button>
+                <button class="btn clr" id="swClear" disabled>Clear</button>
+            </div>
+            <div class="laps-header" id="lapsHeader" style="display: none;">
+                <span>Aylanalar (Laps)</span>
+                <button class="export-btn" id="exportLaps">📥 Yuklab olish</button>
+            </div>
+            <ul class="laps-list" id="lapsList"></ul>
+        </section>
+
+        <!-- 2. TESKARI SANOQ (TAYMER) BO'LIMI -->
+        <section id="timer" class="tab-content">
+            <div class="timer-inputs" id="timerInputs">
+                <input type="number" id="inHours" min="0" max="99" placeholder="00"> :
+                <input type="number" id="inMins" min="0" max="59" placeholder="05"> :
+                <input type="number" id="inSecs" min="0" max="59" placeholder="00">
+            </div>
+            <div class="display" id="timerDisplay" style="display: none;">
+                <span id="tm-main">00:05:00</span>
+            </div>
+            <div class="presets">
+                <button class="preset-btn" data-min="1">1 daq</button>
+                <button class="preset-btn" data-min="5">5 daq</button>
+                <button class="preset-btn" data-min="15">15 daq</button>
+                <button class="preset-btn" data-min="30">30 daq</button>
+            </div>
+            <div class="buttons">
+                <button class="btn st" id="tmStart">Start</button>
+                <button class="btn clr" id="tmReset" disabled>Reset</button>
+            </div>
+        </section>
+
+        <!-- 3. POMODORO BO'LIMI -->
+        <section id="pomodoro" class="tab-content">
+            <div class="pomo-modes">
+                <button class="pomo-mode active" data-time="25">Ish (25m)</button>
+                <button class="pomo-mode" data-time="5">Tanaffus (5m)</button>
+                <button class="pomo-mode" data-time="15">Katta tanaffus (15m)</button>
+            </div>
+            <div class="display">
+                <span id="pm-main">25:00</span>
+            </div>
+            <div class="buttons">
+                <button class="btn st" id="pmStart">Boshlash</button>
+                <button class="btn clr" id="pmReset">Qayta</button>
+            </div>
+        </section>
+
+        <p class="hint">Klaviatura: <b>Space</b> (Start/Pause), <b>L</b> (Lap), <b>R</b> (Tozalash) </p>
+        
+
+        JO'SHQINBEK TO'RAMURODOV
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
